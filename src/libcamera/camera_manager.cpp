@@ -152,16 +152,14 @@ void CameraManager::Private::pipelineFactoryMatch(const PipelineHandlerFactoryBa
 {
 	CameraManager *const o = LIBCAMERA_O_PTR();
 
-	/* Provide as many matching pipelines as possible. */
-	while (1) {
-		std::shared_ptr<PipelineHandler> pipe = factory->create(o);
-		if (!pipe->match(enumerator_.get()))
-			break;
+	// We only match a single device with a pipeline
+	std::shared_ptr<PipelineHandler> pipe = factory->create(o);
+	if (!pipe->match(enumerator_.get()))
+		return;
 
-		LOG(Camera, Debug)
-			<< "Pipeline handler \"" << factory->name()
-			<< "\" matched";
-	}
+	LOG(Camera, Debug)
+		<< "Pipeline handler \"" << factory->name()
+		<< "\" matched";
 }
 
 void CameraManager::Private::cleanup()
@@ -291,16 +289,9 @@ void CameraManager::Private::removeCamera(std::shared_ptr<Camera> camera)
  * stop().
  */
 
-CameraManager *CameraManager::self_ = nullptr;
-
 CameraManager::CameraManager()
 	: Extensible(std::make_unique<CameraManager::Private>())
 {
-	if (self_)
-		LOG(Camera, Fatal)
-			<< "Multiple CameraManager objects are not allowed";
-
-	self_ = this;
 }
 
 /**
@@ -311,8 +302,6 @@ CameraManager::CameraManager()
 CameraManager::~CameraManager()
 {
 	stop();
-
-	self_ = nullptr;
 }
 
 /**

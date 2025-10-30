@@ -13,6 +13,7 @@
 #include <string>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/file.h>
 #include <tuple>
 #include <unistd.h>
 #include <vector>
@@ -479,7 +480,7 @@ int MediaDevice::open()
 	}
 
 	fd_ = UniqueFD(::open(deviceNode_.c_str(), O_RDWR | O_CLOEXEC));
-	if (!fd_.isValid()) {
+	if (!fd_.isValid() || ::flock(fd_.get(), LOCK_EX | LOCK_NB)) {
 		int ret = -errno;
 		LOG(MediaDevice, Error)
 			<< "Failed to open media device at "

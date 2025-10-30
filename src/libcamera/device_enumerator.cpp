@@ -308,8 +308,10 @@ void DeviceEnumerator::removeDevice(const std::string &deviceNode)
  *
  * \return pointer to the matching MediaDevice, or nullptr if no match is found
  */
-std::shared_ptr<MediaDevice> DeviceEnumerator::search(const DeviceMatch &dm)
+std::vector<std::shared_ptr<MediaDevice>> DeviceEnumerator::search(const DeviceMatch &dm)
 {
+	std::vector<std::shared_ptr<MediaDevice>> result;
+	
 	for (std::shared_ptr<MediaDevice> &media : devices_) {
 		if (media->busy())
 			continue;
@@ -318,11 +320,11 @@ std::shared_ptr<MediaDevice> DeviceEnumerator::search(const DeviceMatch &dm)
 			LOG(DeviceEnumerator, Debug)
 				<< "Successful match for media device \""
 				<< media->driver() << "\"";
-			return media;
+			result.emplace_back(media);
 		}
 	}
 
-	return nullptr;
+	return result;
 }
 
 } /* namespace libcamera */

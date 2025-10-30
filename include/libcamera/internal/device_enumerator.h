@@ -41,7 +41,7 @@ public:
 	virtual int init() = 0;
 	virtual int enumerate() = 0;
 
-	std::shared_ptr<MediaDevice> search(const DeviceMatch &dm);
+	std::vector<std::shared_ptr<MediaDevice>> search(const DeviceMatch &dm);
 
 	Signal<> devicesAdded;
 

@@ -173,7 +173,7 @@ private:
 
 bool PipelineHandlerVc4::match(DeviceEnumerator *enumerator)
 {
-	constexpr unsigned int numUnicamDevices = 2;
+	constexpr unsigned int numUnicamDevices = 1;
 
 	/*
 	 * Loop over all Unicam instances, but return out once a match is found.

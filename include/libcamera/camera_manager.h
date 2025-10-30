@@ -43,7 +43,6 @@ private:
 	LIBCAMERA_DISABLE_COPY(CameraManager)
 
 	static const std::string version_;
-	static CameraManager *self_;
 };
 
 } /* namespace libcamera */

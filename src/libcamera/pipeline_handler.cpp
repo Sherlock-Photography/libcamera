@@ -134,16 +134,16 @@ PipelineHandler::~PipelineHandler()
 MediaDevice *PipelineHandler::acquireMediaDevice(DeviceEnumerator *enumerator,
 						 const DeviceMatch &dm)
 {
-	std::shared_ptr<MediaDevice> media = enumerator->search(dm);
-	if (!media)
-		return nullptr;
+	std::vector<std::shared_ptr<MediaDevice>> media = enumerator->search(dm);
 
-	if (!media->acquire())
-		return nullptr;
-
-	mediaDevices_.push_back(media);
-
-	return media.get();
+	for (auto & m : media) {
+		if (m->acquire()) {
+			mediaDevices_.push_back(m);
+			return m.get();
+		}
+	}
+	
+	return nullptr;
 }
 
 /**
